@@ -1,0 +1,5 @@
+# Only needed to (re)train the models - the serving container does not use torch.
+-r requirements.txt
+torch>=2.2
+onnx>=1.16
+onnxscript>=0.1

@@ -1,0 +1,15 @@
+{
+  "model": "MiniFAS",
+  "input_size": 96,
+  "width": 1.0,
+  "classes": [
+    "spoof",
+    "live"
+  ],
+  "threshold_mode": "eer",
+  "accuracy": 0.9577308120133482,
+  "apcer": 0.042222222222222223,
+  "bpcer": 0.042316258351893093,
+  "acer": 0.042269240287057655,
+  "threshold": 0.6808622479438782
+}

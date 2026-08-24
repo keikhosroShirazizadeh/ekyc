@@ -1,0 +1,15 @@
+{
+  "model": "SyncLite",
+  "embed": 128,
+  "v_frames": 5,
+  "v_size": 64,
+  "a_mels": 80,
+  "a_frames": 20,
+  "scale": 8.006282806396484,
+  "bias": -2.0148258209228516,
+  "sync_prob_threshold": 0.55,
+  "confidence_threshold": 0.2,
+  "max_offset_frames": 2,
+  "pair_accuracy": 0.905,
+  "epoch": 10
+}

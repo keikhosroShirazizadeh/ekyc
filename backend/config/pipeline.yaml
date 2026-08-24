@@ -1,0 +1,81 @@
+# The verification flow. Reorder, disable, or add stages here - nothing else
+# needs to change. `type` maps to a registered Step class (backend) and to a
+# React component in frontend/src/steps/index.js.
+pipeline:
+  - id: selfie
+    type: face_capture
+    title: عکس چهره
+    required: true
+    max_attempts: 4
+    params:
+      min_face_ratio: 0.12
+      min_sharpness: 25
+      min_brightness: 45
+      max_brightness: 230
+      max_yaw: 22
+      max_pitch: 22
+      antispoof: false      # demo weights are synthetic-only and misflag real faces
+      require_antispoof_model: false
+
+  - id: head_liveness
+    type: head_turn
+    title: چرخش سر
+    required: true
+    max_attempts: 4
+    params:
+      moves: [left, right]
+      shuffle: true
+      yaw_threshold: 18
+      min_duration: 2.0
+      max_duration: 12.0
+      min_face_coverage: 0.7
+      max_yaw_jump: 45
+      max_cuts: 1
+      invert_yaw: false        # set true if your camera pipeline flips the image
+      antispoof: false         # demo weights are synthetic-only and misflag real faces
+      pad_max_yaw: 25          # anti-spoofing only scores near-frontal frames
+      pad_quantile: 0.5        # lower = stricter (more attacks caught, more false rejects)
+
+  - id: identity
+    type: identity_form
+    title: اطلاعات هویتی
+    required: true
+    max_attempts: 3
+    params:
+      include_raw_response: false
+      fail_closed: false        # true = a provider outage ends the session
+
+  - id: spoken_challenge
+    type: speech_challenge
+    title: جمله چالشی
+    required: true
+    max_attempts: 3
+    params:
+      challenge_ttl: 120
+      min_duration: 2.5
+      max_duration: 15
+      min_mouth_motion: 0.006
+      min_face_coverage: 0.7
+      min_face_match: 0.88
+      check_transcript: true    # only runs when EKYC_ASR_URL is configured
+      min_keyword_recall: 0.6
+      require_avsync_model: false
+      replay_guard: true
+      pad_quantile: 0.45
+      antispoof: false          # demo weights are synthetic-only and misflag real faces
+
+  - id: finalize
+    type: completion
+    title: ثبت نهایی
+    required: true
+    params:
+      fail_on_hook_error: true
+
+  # Example of an extra stage - flip `enabled` to true to activate it.
+  - id: national_card
+    type: document_capture
+    enabled: false
+    required: false
+    params:
+      min_sharpness: 60
+      max_glare: 0.05

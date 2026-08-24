@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+.venv/
+dep/
+node_modules/
+dist/
+storage/
+.cache/
+data/
+!data/.gitkeep
+.env

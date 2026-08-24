@@ -1,0 +1,17 @@
+# --- serving -------------------------------------------------------------
+fastapi==0.115.*
+uvicorn[standard]==0.30.*
+python-multipart==0.0.*
+httpx==0.27.*
+PyYAML==6.*
+
+# --- vision / audio ------------------------------------------------------
+opencv-python-headless==4.10.*
+numpy>=1.26,<3
+scipy>=1.11
+onnxruntime==1.18.*
+# 0.10.x still ships the `solutions` API this project uses; 0.11+ removed it and
+# the code falls back to a lower-accuracy OpenCV backend.
+mediapipe==0.10.14
+
+# ffmpeg must be on PATH (apt install ffmpeg) for audio extraction.
